@@ -8,6 +8,17 @@ import cors from 'cors';
 
 
 
+const logs = [];
+
+function log(...args) {
+  const line = `[${new Date().toISOString()}] ${args.join(' ')}`;
+  console.log(line);
+
+  logs.push(line);
+  if (logs.length > 200) logs.shift(); // keep last 200 lines
+}
+
+
 
 dotenv.config();
 
@@ -18,6 +29,27 @@ const server = http.createServer(app);
 const wss = new WebSocketServer({ server });
 
 const onlineUsers = new Map(); // email -> ws
+
+// app.get('/', (req, res) => {
+//   res.setHeader('Content-Type', 'text/plain');
+//   res.send(logs.join('\n'));
+// });
+
+app.get('/', (req, res) => {
+  res.send(`
+    <html>
+      <head>
+        <meta http-equiv="refresh" content="2">
+        <style>
+          body { font-family: monospace; background: #111; color: #0f0; padding: 10px; }
+        </style>
+      </head>
+      <body>
+        <pre>${logs.join('\n')}</pre>
+      </body>
+    </html>
+  `);
+});
 
 app.use(cors());
 
@@ -56,7 +88,8 @@ wss.on('connection', (ws, req) => {
 
     ws.user = user;
     onlineUsers.set(user.email, ws);
-    console.log(user.email, 'connected');
+    // console.log(user.email, 'connected');
+    log(user.email, 'connected');
   } catch {
     ws.close();
     return;
@@ -79,14 +112,16 @@ wss.on('connection', (ws, req) => {
   ws.on('close', () => {
     if (ws.user) {
       onlineUsers.delete(ws.user.email);
-      console.log(ws.user.email, 'disconnected');
+      // console.log(ws.user.email, 'disconnected');
+      log(ws.user.email, 'disconnected');
     }
   });
 });
 
 const port = process.env.PORT || 3000;
 server.listen(port, () => {
-  console.log(`Signaling server running on port ${port}`);
+  // console.log(`Signaling server running on port ${port}`);
+  log("Signaling server running on port", port);
 });
 
 app.get('/health', (req, res) => {
