@@ -19,11 +19,13 @@ const wss = new WebSocketServer({ server });
 
 const onlineUsers = new Map(); // email -> ws
 
-app.use(cors({
-  origin: 'http://localhost:8000', // frontend URL
-  methods: ['GET','POST','OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization']
-}));
+app.use(cors());
+
+// app.use(cors({
+//   origin: 'http://localhost:8000', // frontend URL
+//   methods: ['GET','POST','OPTIONS'],
+//   allowedHeaders: ['Content-Type', 'Authorization']
+// }));
 
 
 app.post('/auth/google', async (req, res) => {
