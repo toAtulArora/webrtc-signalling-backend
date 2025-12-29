@@ -39,7 +39,6 @@ app.get('/', (req, res) => {
   res.send(`
     <html>
       <head>
-        <meta http-equiv="refresh" content="2">
         <style>
           body { font-family: monospace; background: #111; color: #0f0; padding: 10px; }
         </style>
@@ -50,6 +49,22 @@ app.get('/', (req, res) => {
     </html>
   `);
 });
+
+// app.get('/', (req, res) => {
+//   res.send(`
+//     <html>
+//       <head>
+//         <meta http-equiv="refresh" content="2">
+//         <style>
+//           body { font-family: monospace; background: #111; color: #0f0; padding: 10px; }
+//         </style>
+//       </head>
+//       <body>
+//         <pre>${logs.join('\n')}</pre>
+//       </body>
+//     </html>
+//   `);
+// });
 
 app.use(cors());
 
