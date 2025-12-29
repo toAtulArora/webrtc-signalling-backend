@@ -75,3 +75,7 @@ const port = process.env.PORT || 3000;
 server.listen(port, () => {
   console.log(`Signaling server running on port ${port}`);
 });
+
+app.get('/health', (req, res) => {
+  res.json({ status: 'ok' });
+});
