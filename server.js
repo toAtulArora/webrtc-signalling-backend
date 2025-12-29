@@ -4,6 +4,10 @@ import dotenv from 'dotenv';
 import jwt from 'jsonwebtoken';
 import { WebSocketServer } from 'ws';
 import { verifyGoogleToken } from './auth.js';
+import cors from 'cors';
+
+
+
 
 dotenv.config();
 
@@ -14,6 +18,13 @@ const server = http.createServer(app);
 const wss = new WebSocketServer({ server });
 
 const onlineUsers = new Map(); // email -> ws
+
+app.use(cors({
+  origin: 'http://localhost:8000', // frontend URL
+  methods: ['GET','POST','OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}));
+
 
 app.post('/auth/google', async (req, res) => {
   try {
